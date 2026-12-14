@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>MiniMax H3 · 本地影像工作台</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-stage">跳至监看工作区</a>
+  <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m6 4 14 8-14 8Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19h14"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V7a5 5 0 1 1 10 0v3M12 14v3"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21 4 13C-2 7 6-1 12 6c6-7 14 1 8 7Z"/></symbol>
+    <symbol id="i-import" viewBox="0 0 24 24"><path d="m7 9 5-5 5 5M12 4v12M4 14v6h16v-6"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-queue" viewBox="0 0 24 24"><path d="M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h9"/></symbol>
+    <symbol id="i-node" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.1M7 17.5h.1"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M9 21h6M12 18v3"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.2"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.8 6.2 20.9l1.1-6.5-4.7-4.6 6.5-.9Z"/></symbol>
+    <symbol id="i-star-off" viewBox="0 0 24 24"><path d="M8.34 8.34 2.6 9.8l4.7 4.6-1.1 6.5L12 17.8l5.8 3.1-.45-2.6"/><path d="M18.42 12.76 21.4 9.8l-6.5-.9L12 3l-1.44 2.92"/><path d="m3 3 18 18"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></symbol>
+    <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 4h12a1 1 0 0 1 1 1v16l-7-4-7 4V5a1 1 0 0 1 1-1Z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-grid-9" viewBox="0 0 24 24"><rect x="3" y="3" width="4.5" height="4.5" rx="1"/><rect x="9.75" y="3" width="4.5" height="4.5" rx="1"/><rect x="16.5" y="3" width="4.5" height="4.5" rx="1"/><rect x="3" y="9.75" width="4.5" height="4.5" rx="1"/><rect x="9.75" y="9.75" width="4.5" height="4.5" rx="1"/><rect x="16.5" y="9.75" width="4.5" height="4.5" rx="1"/><rect x="3" y="16.5" width="4.5" height="4.5" rx="1"/><rect x="9.75" y="16.5" width="4.5" height="4.5" rx="1"/><rect x="16.5" y="16.5" width="4.5" height="4.5" rx="1"/></symbol>
+    <symbol id="i-grid-4" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.6"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="1.6"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="1.6"/><rect x="13" y="13" width="7.5" height="7.5" rx="1.6"/></symbol>
+  </svg>
+  <header class="top">
+    <div class="brand-group">
+      <h1><svg class="brand" viewBox="0 0 36 30" aria-hidden="true"><path d="M1 4H7V26H1ZM11 4H17V26H11ZM21 4H35V10H21ZM21 12H32V18H21ZM21 20H35V26H21Z"/></svg> MiniMax H3 <span>本地工作台</span></h1>
+      <div id="connection" role="status">正在连接</div>
+    </div>
+    <nav aria-label="工作台面板">
+      <button id="models"><svg><use href="#i-node"/></svg> 模型与设备</button>
+      <button id="queue"><svg><use href="#i-queue"/></svg> 任务队列 <b id="pending">0</b></button>
+    </nav>
+  </header>
+  <div class="layout">
+    <aside aria-label="生成控制台">
+      <form id="setup">
+        <div class="panel-card slate-block">
+          <div class="group triple">
+            <div class="proj-field">
+              <span class="field-lbl" id="projectFieldLabel">项目</span>
+              <div class="proj-dropdown" id="projectWrap">
+                <button type="button" id="projectBtn" class="proj-trigger proj-trigger-top" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="projectFieldLabel projectLabel">
+                  <span id="projectLabel">全部项目</span>
+                </button>
+                <div id="projectMenu" class="proj-menu" role="listbox" aria-label="选择创建项目" hidden></div>
+                <select id="project" required aria-label="项目" hidden>
+                  <option value="__new__">＋ 新建项目</option>
+                  <option value="全部项目" selected>全部项目</option>
+                  <option value="demo">demo</option>
+                </select>
+              </div>
+            </div>
+            <label>场景<input id="scene" value="scene01" required maxlength="40"></label>
+            <label>镜头<input id="shot" value="shot01" required maxlength="40"></label>
+          </div>
+        </div>
+
+        <div class="panel-card creative-block">
+          <div class="prompt-field">
+            <div class="row prompt-head">
+              <label for="prompt" id="promptLabel">镜头描述</label>
+              <div class="prompt-tools">
+                <button type="button" id="savePromptBtn" class="prompt-chip-btn" title="将当前描述存为常用提示词" hidden><svg><use href="#i-bookmark"/></svg>存词</button>
+                <button type="button" id="promptModeToggle" class="prompt-chip-btn" aria-pressed="false" title="切换画面/声音/配乐分轨编写">分轨编写</button>
+              </div>
+            </div>
+            <div id="savedPrompts" class="saved-prompts" role="list" aria-label="常用提示词" hidden></div>
+            <div id="references" hidden>
+              <div class="ref-row">
+                <button type="button" id="addRef" class="drop"><svg><use href="#i-plus"/></svg><span id="addRefLabel">参考<br>(0/16)</span></button>
+                <input type="file" id="refFiles" multiple hidden>
+                <div id="refList"></div>
+              </div>
+              <div id="refRatioBar" class="ref-ratio-bar" hidden>
+                <button type="button" id="matchRefRatio" class="ratio-match-btn"></button>
+              </div>
+              <p id="refHint"></p>
+            </div>
+            <textarea maxlength="12000" id="prompt" rows="5" required placeholder="描述画面、动作与声音..."></textarea>
+            <div id="promptTracks" class="prompt-tracks" hidden>
+              <label class="track-field"><span>画面</span><textarea id="trackPicture" rows="3" placeholder="主体、动作、景别与光线，对白可用 <d>台词</d>"></textarea></label>
+              <label class="track-field"><span>声音与对白</span><textarea id="trackSound" rows="2" placeholder="环境音、音效与人声对白（可选）"></textarea></label>
+              <label class="track-field"><span>背景配乐</span><textarea id="trackMusic" rows="1" placeholder="配乐风格与乐器，留空则无配乐"></textarea></label>
+            </div>
+          </div>
+          <div class="row" id="mediaModes" role="group" aria-label="创作类型">
+            <button type="button" data-type="video" aria-pressed="true">视频</button>
+            <button type="button" data-type="image" aria-pressed="false">图片</button>
+            <span class="code" id="format" hidden>24 FPS</span>
+          </div>
+          <div class="segments" id="modes" role="group" aria-label="生成模式">
+            <button type="button" data-mode="t2v" aria-pressed="true">文生视频</button>
+            <button type="button" data-mode="i2v" aria-pressed="false">图生视频</button>
+            <button type="button" data-mode="fl2va" aria-pressed="false">首尾帧</button>
+            <button type="button" data-mode="ref2va" aria-pressed="false">多参考</button>
+            <button type="button" data-mode="t2i" aria-pressed="false" hidden>文生图</button>
+            <button type="button" data-mode="edit" aria-pressed="false" hidden>图片编辑</button>
+          </div>
+        </div>
+
+        <div class="panel-card spec-block">
+          <div id="tiers" class="segments" role="group" aria-label="速度与质量">
+            <button type="button" data-tier="fast">极速</button><button type="button" data-tier="balanced" aria-pressed="true">均衡</button><button type="button" data-tier="quality">质量</button>
+          </div>
+          <label id="presetBox">生成预设
+            <select id="preset">
+              <option value="base">FL2VA · 原生基准</option>
+              <option value="turbo8" selected>FL2VA · Turbo 8 步</option>
+              <option value="ref4" hidden>Ref2VA · Turbo 4 步</option>
+              <option value="image" hidden>MiniMax H3 Image · 6 步</option>
+              <option value="zimage" hidden>Z-Image Turbo · 8 步</option>
+              <option value="pi2" hidden>pi-H3 · 2 步</option>
+              <option value="any4" hidden>AnyFlow 2.0 · 文生 4 步</option><option value="anyref" hidden>AnyFlow 2.0 · 多参考 4 步</option>
+              <option value="pi4" hidden>pi-H3 · 4 步</option>
+            </select>
+          </label>
+          <p id="route"></p>
+          <div class="group">
+            <label>画面尺寸
+              <select id="resolution">
+                <button type="button" class="select-trigger"><selectedcontent></selectedcontent></button>
+                <option value="864x480" aria-label="横构图，864 乘 480，比例 9:5"><span class="ratio-slot" aria-hidden="true"><span class="ratio-icon is-wide"></span></span><span class="ratio-fallback" aria-hidden="true">▭ </span><span class="ratio-label">864×480（9:5）</span></option>
+                <option value="480x864" aria-label="竖构图，480 乘 864，比例 5:9"><span class="ratio-slot" aria-hidden="true"><span class="ratio-icon is-tall"></span></span><span class="ratio-fallback" aria-hidden="true">▯ </span><span class="ratio-label">480×864（5:9）</span></option>
+                <option value="1344x768" aria-label="横构图，1344 乘 768，比例 7:4"><span class="ratio-slot" aria-hidden="true"><span class="ratio-icon is-wide"></span></span><span class="ratio-fallback" aria-hidden="true">▭ </span><span class="ratio-label">1344×768（7:4）</span></option>
+                <option value="768x1344" aria-label="竖构图，768 乘 1344，比例 4:7"><span class="ratio-slot" aria-hidden="true"><span class="ratio-icon is-tall"></span></span><span class="ratio-fallback" aria-hidden="true">▯ </span><span class="ratio-label">768×1344（4:7）</span></option>
+              </select>
+            </label>
+            <label id="lengthLabel">时长与帧数
+              <select id="frames">
+                <option value="73">3.04 秒 · 73 帧</option><option value="124" selected>5.17 秒 · 124 帧</option>
+                <option value="243">10.13 秒 · 243 帧</option><option value="362">15.08 秒 · 362 帧</option>
+              </select>
+            </label>
+          </div>
+          <div class="group">
+            <label>随机种子<input id="seed" type="number" min="0" max="4294967295" step="1" placeholder="留空随机"></label>
+            <label><span id="countLabel">样片数量</span><select id="count"><option value="1">1 条</option><option value="2">2 条</option><option value="3">3 条</option><option value="4">4 条</option></select></label>
+          </div>
+        </div>
+
+        <details id="advanced">
+          <summary>高级参数与个人预设</summary>
+          <div class="advanced-body">
+            <div class="group"><label>执行引擎<select id="engine"><option value="auto">自动 · 实测优先</option><option value="comfyui">ComfyUI</option><option value="tela">teLa</option></select></label>
+            <label>计算精度<select id="precision"></select></label></div>
+            <div class="group"><label>采样器<select id="sampler"></select></label><label>采样步数<input type="number" id="steps" min="4" max="40" step="1" required></label></div>
+            <div id="shifts" class="group"><label>视频 Shift<input type="number" id="shift" min="0.01" max="100" step="0.01" required></label><label>音频 Shift<input type="number" id="audio_shift" min="0.01" max="100" step="0.01" required></label></div>
+            <div class="group"><label>注意力<select id="attention"></select></label><label>引擎显存预算<select id="budget"><option value="auto">自动</option><option value="18gb">18 GiB</option><option value="20gb">20 GiB</option><option value="22gb">22 GiB</option></select></label></div>
+            <p id="computeHint"></p>
+            <div class="bar"><button type="button" id="resetCompute">恢复模型参数</button><button type="button" id="saveProfile">另存为预设</button><button type="button" id="profiles">管理预设</button></div>
+          </div>
+        </details>
+
+        <div class="submit">
+          <p id="requestSummary"></p><p id="readyText" role="status"></p>
+          <button class="primary" type="submit" id="generate" disabled><svg><use href="#i-play"/></svg><span id="generateLabel">生成样片</span></button>
+        </div>
+      </form>
+    </aside>
+
+    <main id="main-stage">
+      <div class="library-pane">
+        <section class="library" aria-label="作品库">
+          <div class="row wrap library-head">
+            <h2>样片与图片 <b id="total">0</b><span id="activeQueueBadge" class="queue-pill" hidden></span></h2>
+            <div class="tools">
+              <input id="search" type="search" placeholder="搜索项目、场景、镜头" aria-label="搜索项目、场景、镜头或样片">
+              <select id="filter" aria-label="按类别或状态筛选" hidden><option value="all">全部作品</option><option value="video">视频</option><option value="image">图片</option><option value="locked">已锁定</option><option value="favorite">已收藏</option></select>
+              <button type="button" id="toggleSelect" aria-pressed="false">多选</button>
+              <button class="import" disabled><svg><use href="#i-import"/></svg> 导入</button>
+              <button id="hiddenList">已删除记录</button>
+            </div>
+          </div>
+          <div class="quick-filters" id="quickFilters" role="region" aria-label="快捷筛选">
+            <div class="segments filter-type" id="typeFilter" role="group" aria-label="按媒体类型筛选">
+              <button type="button" data-media="all" aria-pressed="true">全部</button>
+              <button type="button" data-media="video" aria-pressed="false">视频</button>
+              <button type="button" data-media="image" aria-pressed="false">图片</button>
+            </div>
+            <div class="filter-flags" role="group" aria-label="按标记筛选">
+              <button type="button" id="filterFavorite" class="flag-btn flag-fav" aria-pressed="false"><svg><use href="#i-heart"/></svg> 已收藏</button>
+              <button type="button" id="filterLocked" class="flag-btn" aria-pressed="false"><svg><use href="#i-lock"/></svg> 已锁定</button>
+            </div>
+            <div class="segments filter-stars" id="ratingFilter" role="group" aria-label="按星级筛选">
+              <button type="button" data-star="1" aria-pressed="false" aria-label="1 星"><svg><use href="#i-star"/></svg>1</button>
+              <button type="button" data-star="2" aria-pressed="false" aria-label="2 星"><svg><use href="#i-star"/></svg>2</button>
+              <button type="button" data-star="3" aria-pressed="false" aria-label="3 星"><svg><use href="#i-star"/></svg>3</button>
+              <button type="button" data-star="4" aria-pressed="false" aria-label="4 星"><svg><use href="#i-star"/></svg>4</button>
+              <button type="button" data-star="5" aria-pressed="false" aria-label="5 星"><svg><use href="#i-star"/></svg>5</button>
+            </div>
+            <button type="button" id="resetFilters" class="reset-btn" hidden>清除筛选</button>
+            <div class="view-controls" role="group" aria-label="视图布局与卡片大小">
+              <div class="density-slider" title="卡片大小（小 / 中 / 大）">
+                <input type="range" id="cardScale" min="1" max="3" step="1" value="2" aria-label="卡片大小（三档）">
+              </div>
+              <div class="segments view-density" id="viewDensity" role="group" aria-label="视图密度">
+                <button type="button" data-density="compact" aria-pressed="true" aria-label="九宫格视图" title="九宫格紧凑视图"><svg><use href="#i-grid-9"/></svg></button>
+                <button type="button" data-density="large" aria-pressed="false" aria-label="四宫格大卡片视图" title="四宫格大卡片（显示提示词对比）"><svg><use href="#i-grid-4"/></svg></button>
+              </div>
+            </div>
+          </div>
+          <input type="file" accept=".mp4,video/mp4" id="importFile" hidden>
+          <div id="hierarchy" class="bar">
+            <div id="byProjectWrap" class="proj-dropdown">
+              <select id="byProject" aria-label="筛选项目" hidden></select>
+              <button type="button" id="byProjectBtn" class="proj-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="筛选项目"><span id="byProjectLabel">全部项目</span></button>
+              <div id="byProjectMenu" class="proj-menu" role="listbox" aria-label="项目列表" hidden></div>
+            </div>
+            <select id="byScene" aria-label="筛选场景"></select>
+            <select id="byShot" aria-label="筛选镜头"></select>
+            <select id="byTake" aria-label="筛选样片"></select>
+          </div>
+          <div id="batchBar" class="batch-bar" role="region" aria-label="批量操作" hidden>
+            <span id="batchCount" class="batch-count">已选 0 项</span>
+            <button type="button" id="selectAll">全选当前</button>
+            <button type="button" id="clearSelection">取消选择</button>
+            <div class="batch-move" role="group" aria-label="移动到项目">
+              <select id="moveTarget" aria-label="选择目标项目">
+                <option value="__new__">＋ 新建项目</option>
+                <option value="demo" selected>demo</option>
+              </select>
+              <button type="button" id="batchMove" class="choice" disabled>移动到项目</button>
+            </div>
+            <div class="batch-danger" role="group" aria-label="批量删除">
+              <button type="button" id="batchHide" disabled>删除记录</button>
+              <button type="button" id="batchPurge" class="danger" disabled>彻底删除</button>
+            </div>
+          </div>
+          <div id="takes"></div>
+        </section>
+      </div>
+
+      <div id="viewerBackdrop" class="viewer-overlay" hidden>
+        <section class="viewer" role="dialog" aria-label="影像监看台">
+          <div class="viewer-main">
+            <div class="viewer-head">
+              <button type="button" id="closeViewer" class="viewer-back" aria-label="关闭预览" title="返回作品库（Esc）"><svg><use href="#i-chev-l"/></svg><span>返回</span></button>
+              <h2 class="viewer-title"><svg><use href="#i-monitor"/></svg><span id="viewerTitle">影像监看</span></h2>
+              <span class="code" id="spec"></span>
+            </div>
+            <div id="stage" class="stage">
+              <div class="empty" id="empty">
+                <div class="marker" aria-hidden="true"></div>
+                <h3 id="headline">等待本地服务</h3>
+                <div id="stageStatus"></div>
+                <progress id="stageProgress" max="1" value="0" hidden aria-label="模型下载进度"></progress>
+                <button class="import" disabled><svg><use href="#i-import"/></svg> 导入本地 MP4</button>
+              </div>
+              <img id="still" alt="所选原图" hidden>
+              <div id="jobStage" class="job-stage-view" hidden></div>
+              <div id="player" hidden>
+                <div class="screen"><video id="source" controls playsinline preload="auto" aria-label="原始样片"></video><small id="originalTag">原片</small></div>
+                <div class="screen" id="other" hidden><video id="result" muted playsinline preload="metadata" aria-label="派生版本"></video><small id="masterTag"></small></div>
+              </div>
+              <canvas id="stageHold" class="stage-hold" aria-hidden="true" hidden></canvas>
+            </div>
+          </div>
+          <aside class="viewer-side" aria-label="提示词与操作">
+            <div id="actions" hidden></div>
+            <div class="viewer-nav" id="viewerNav" role="group" aria-label="切换作品" hidden>
+              <button type="button" id="prevTake" title="上一条（PageUp）" aria-label="上一条"><svg><use href="#i-chev-l"/></svg><span>上一条</span></button>
+              <span class="code" id="takePos"></span>
+              <button type="button" id="nextTake" title="下一条（PageDown）" aria-label="下一条"><span>下一条</span><svg><use href="#i-chev-r"/></svg></button>
+            </div>
+            <div id="sideFooterDock" class="side-footer" hidden></div>
+          </aside>
+          <div id="viewerReel" class="viewer-reel" role="listbox" aria-label="切换其他生成片段"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <footer><span id="gpu">正在读取设备数据</span><button id="openModels">查看模型</button></footer>
+  <dialog id="panel" aria-labelledby="title">
+    <div class="row"><h2 id="title"></h2><button id="close" aria-label="关闭"><svg><use href="#i-close"/></svg></button></div>
+    <div id="details"></div>
+  </dialog>
+  <dialog id="purgeDialog" aria-labelledby="purgeTitle" aria-describedby="purgeSummary">
+    <h2 id="purgeTitle">确认彻底删除</h2>
+    <div id="purgeSummary"></div>
+    <div class="bar">
+      <button id="keep" autofocus>取消</button>
+      <button id="destroy" class="danger">确认彻底删除</button>
+    </div>
+  </dialog>
+  <dialog id="newProjectDialog" aria-labelledby="newProjectTitle">
+    <form id="newProjectForm" method="dialog">
+      <h2 id="newProjectTitle">新建项目</h2>
+      <label for="newProjectName">项目名称
+        <input id="newProjectName" maxlength="40" required placeholder="输入新项目名（1–40 字符）" autocomplete="off">
+      </label>
+      <p id="newProjectError" class="warn"></p>
+      <div class="bar">
+        <button type="button" id="cancelNewProject">取消</button>
+        <button type="submit" id="confirmNewProject" class="primary">创建</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="deleteProjectDialog" class="delete-proj-dialog" aria-labelledby="deleteProjectTitle">
+    <h2 id="deleteProjectTitle">是否要删除该项目？</h2>
+    <p id="deleteProjectInfo"></p>
+    <div class="delete-proj-actions">
+      <button type="button" id="delProjAll" class="danger">删除该项目及生成内容</button>
+      <button type="button" id="delProjOnly">仅删除项目，生成内容保留</button>
+      <button type="button" id="delProjCancel" autofocus>取消</button>
+    </div>
+  </dialog>
+  <dialog id="refPreviewDialog" class="ref-preview-dialog" aria-labelledby="refPreviewTitle">
+    <div class="ref-preview-head">
+      <span id="refPreviewTitle" class="ref-preview-title"></span>
+      <button type="button" id="closeRefPreview" class="ref-preview-close" aria-label="关闭大图预览"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div class="ref-preview-body">
+      <img id="refPreviewImg" alt="参考图大图预览" hidden>
+      <video id="refPreviewVideo" controls playsinline preload="auto" aria-label="参考视频全屏预览" hidden></video>
+    </div>
+  </dialog>
+  <div id="notice" role="alert" hidden></div>
+</body>
+</html>

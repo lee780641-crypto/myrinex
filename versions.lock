@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "created": "2026-12-12",
+  "python": "3.12.1",
+  "comfyui": {
+    "release": "v0.48.0",
+    "revision": "96489a738aa2b10cf8505d63348543d5d9e0595a",
+    "source": "https://codeload.github.com/Comfy-Org/ComfyUI/zip/refs/tags/v0.48.0",
+    "sha256": "2bfeb44861a0872d944feae0a508435fb708c5f28f3dc45f2999b994426ab68a",
+    "requirements_sha256": "6a6755dde66e11ae1e2c70f3b5c63db726c78ac100777dd04f3bf9272d7d3338",
+    "license": "GPL-3.0, engines/comfyui/LICENSE",
+    "local_attention_compat": {
+      "path": "comfy/ldm/modules/attention.py",
+      "original_sha256": "f9d2fcb2748a1dc9ea711f9d58a6c844c321ab75f85e897b5171cf0f0a615031",
+      "patched_sha256": "1470d19cfe78647d5b0426bfce0188d9ab61ba0a7868ad9c545b540e63295a8d",
+      "patch": "scripts/compat.py",
+      "undo": "scripts/compat.py --undo"
+    }
+  },
+  "wheels": [
+    {
+      "name": "torch-2.14.1+cu126-cp312-cp312-win_amd64.whl",
+      "sha256": "97e3bc87ea74367518b740d912a7f5259c25a3c8115bf5916abee1d53ff115a4",
+      "bytes": 2602768778
+    },
+    {
+      "name": "torchvision-0.29.1+cu126-cp312-cp312-win_amd64.whl",
+      "sha256": "ab045bfb0ac014b80afb478190d14c6f7d3b57ade0d1fcd6ffc07414a0266b96",
+      "bytes": 6111898
+    }
+  ],
+  "wheel_source": "https://download.pytorch.org/whl/cu126/",
+  "ffmpeg": {
+    "version": "9.1",
+    "source": "https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip",
+    "sha256": "b9bbbb3acece000cbeec994f856649354e52c773807841e78908374b24d658fd",
+    "license": "engines/ffmpeg/LICENSE"
+  },
+  "tela": {
+    "release": "v0.5.19",
+    "license": "https://github.com/sfumato-ai/tela/blob/v0.5.19/LICENSE",
+    "models": "models/manifests/tela.json",
+    "folder": "engines/tela-0.5.19",
+    "asset": "tela-v0.5.19-windows-cu134.zip",
+    "source": "https://github.com/sfumato-ai/tela/releases/tag/v0.5.19",
+    "sha256": "1c328d872eb660052d00bacc461a8aa99a33a66af8dccd65aa86fc667d748f50",
+    "bytes": 523669918
+  },
+  "models": "models/manifests/h3.json",
+  "cuda13": {
+    "environment": "engines/venv-cu130",
+    "wheel_source": "https://download.pytorch.org/whl/cu130/",
+    "wheels": [
+      {
+        "name": "torch-2.14.1+cu130-cp312-cp312-win_amd64.whl",
+        "bytes": 1990608063,
+        "sha256": "0a09031e93632d14ef49553acd6211ece3ae9cdc0969a369b8c24e3cc4d15be9"
+      },
+      {
+        "name": "torchvision-0.29.1+cu130-cp312-cp312-win_amd64.whl",
+        "bytes": 6566385,
+        "sha256": "14d3195e5e657fef46d08de0d3470da03a983fa383d8aa279e36e47e95d991c6"
+      }
+    ]
+  },
+  "p1": {
+    "manifest": "models/manifests/p1.json",
+    "sha256": "3d35036a244d3a6e63917d02336081d07e9fbb2cd0180b63a62469a6ccd04394",
+    "profiles": [
+      "seedvr2",
+      "fusion4",
+      "fusion4lite",
+      "fusion8",
+      "fusion8lite",
+      "singularity",
+      "any4int8",
+      "any4w4"
+    ],
+    "candidate_sources": {
+      "ComfyUI-Mie-Tela.source.zip": {
+        "sha256": "640c386f1a7d5b572f723f8e40b89e38638764008035956f9b4cc66b3a8380a2",
+        "revision": "ded5835cf5821dff118fe73009a04d404ec665f9"
+      },
+      "ComfyUI-OpenH3Regenerate2KIC.source.zip": {
+        "sha256": "5d3074c7a8c3e03f7a2ec584aac8254da6ff07710b05df64a8ebd080a082a155",
+        "revision": "a85bd9664a752637c5ec88bf4b1930b4688fc251"
+      }
+    }
+  },
+  "piflow": {
+    "plugin": "Lakonik/ComfyUI-piFlow",
+    "revision": "f259c78d494b16536626617104383ec0d88c0960",
+    "version": "1.4.3",
+    "license": "Apache-2.0",
+    "sha256": "ae2048aab618b5c84096019aad3a7b5538c5998fd4eb27f58fb085d192e0b947"
+  },
+  "reference": "Windows 11 / RTX 3090 24 GiB / NVIDIA 621.47 / Python 3.12.1 / torch 2.14.1+cu130 / torchvision 0.29.1+cu130 / comfy-kitchen 0.2.43"
+}

@@ -1,0 +1,210 @@
+[
+  {
+    "repo": "sfumato-ai/MiniMax-H3-INT4",
+    "revision": "7b3aca37f1a8447cf60e64108a0e6ae12a5cec2b",
+    "source_path": "dit/minimax-h3-fl2va-int4.safetensors",
+    "path": "diffusion_models/minimax-h3-fl2va-int4.safetensors",
+    "sha256": "2ac9f51e2aa70aa4e2808fd0c8d3f8d45965a5b5bf2e2242728fb0bccee47153",
+    "bytes": 11776375210,
+    "phase": "w4a8",
+    "license": "MiniMax H3 Community License",
+    "base_family": "MiniMax H3",
+    "task": "fl2va",
+    "quantization": "W4A8",
+    "adapter_format": null,
+    "compatible_engines": [
+      "teLa 0.5.19"
+    ],
+    "supported_gpu": "SM86 candidate",
+    "tested_status": "candidate",
+    "required_sampler": "euler",
+    "steps": null,
+    "shifts": [
+      12,
+      3
+    ],
+    "cfg": 1
+  },
+  {
+    "repo": "Comfy-Org/SeedVR2",
+    "revision": "a31b4bb015e3c4c5e0f518cfbe071c808e3929ce",
+    "source_path": "diffusion_models/seedvr2_3b_int8_convrot.safetensors",
+    "path": "diffusion_models/seedvr2_3b_int8_convrot.safetensors",
+    "sha256": "c3dec8bcc5916843a8a858572970597462e1f2dc598d6dfd818f6cd40f53a157",
+    "bytes": 3458259704,
+    "phase": "seedvr2",
+    "license": "Apache-2.0",
+    "base_family": "SeedVR2",
+    "task": "upscale",
+    "quantization": "INT8 ConvRot",
+    "adapter_format": null,
+    "compatible_engines": [
+      "ComfyUI 0.48.0"
+    ],
+    "supported_gpu": "SM86 candidate",
+    "tested_status": "candidate",
+    "required_sampler": "euler",
+    "steps": 1,
+    "shifts": null,
+    "cfg": 1,
+    "mirror_revision": "79d6653a8868382f3b68f2ec277687c84aeb64a8"
+  },
+  {
+    "repo": "Comfy-Org/SeedVR2",
+    "revision": "a31b4bb015e3c4c5e0f518cfbe071c808e3929ce",
+    "source_path": "vae/seedvr2_ema_vae_fp16.safetensors",
+    "path": "vae/seedvr2_ema_vae_fp16.safetensors",
+    "sha256": "20678548f420d98d26f11442d3528f8b8c94e57ee046ef93dbb7633da8612ca1",
+    "bytes": 501324814,
+    "phase": "seedvr2",
+    "license": "Apache-2.0",
+    "base_family": "SeedVR2",
+    "task": "upscale",
+    "quantization": "FP16",
+    "adapter_format": null,
+    "compatible_engines": [
+      "ComfyUI 0.48.0"
+    ],
+    "supported_gpu": "SM86 candidate",
+    "tested_status": "candidate",
+    "required_sampler": "euler",
+    "steps": 1,
+    "shifts": null,
+    "cfg": 1,
+    "mirror_revision": "adaa6028b40e410910360ce05f40d7d9d05de1b3"
+  },
+  {
+    "repo": "lightx2v/Minimax-H3-Turbo-Fusion",
+    "revision": "660ce29d8082a504bc14bf6b7299e60441c05633",
+    "source_path": "pruned/minimax_h3_ref2v_turbo_fusion_4step_v1.0_lite_r32_pruned_comfyui.safetensors",
+    "path": "loras/minimax_h3_ref2v_turbo_fusion_4step_v1.0_lite_r32_pruned_comfyui.safetensors",
+    "sha256": "fc088567ba9452137a3d91007b92aa2e045bfe79325f881f8da50d74a620df81",
+    "bytes": 818925468,
+    "phase": "fusion4lite",
+    "license": "MiniMax H3 Community License",
+    "base_family": "MiniMax H3",
+    "task": "ref2va",
+    "quantization": "BF16",
+    "adapter_format": "pruned ComfyUI",
+    "compatible_engines": [
+      "ComfyUI 0.48.0"
+    ],
+    "supported_gpu": "SM86 candidate",
+    "tested_status": "candidate",
+    "required_sampler": "euler",
+    "steps": 4,
+    "shifts": [
+      12,
+      3
+    ],
+    "cfg": 1,
+    "mirror_revision": "a49eb28121a6c5e217499c2ee539295e43ea617d"
+  },
+  {
+    "repo": "lightx2v/Minimax-H3-Turbo-Fusion",
+    "revision": "660ce29d8082a504bc14bf6b7299e60441c05633",
+    "source_path": "pruned/minimax_h3_ref2v_turbo_fusion_4step_v1.0_pruned_comfyui.safetensors",
+    "path": "loras/minimax_h3_ref2v_turbo_fusion_4step_v1.0_pruned_comfyui.safetensors",
+    "sha256": "86449d1d3604d6e0562bdf059b9225ca0bb07b69ca1f595e86f72647e51860cc",
+    "bytes": 5220193444,
+    "phase": "fusion4",
+    "license": "MiniMax H3 Community License",
+    "base_family": "MiniMax H3",
+    "task": "ref2va",
+    "quantization": "BF16",
+    "adapter_format": "pruned ComfyUI",
+    "compatible_engines": [
+      "ComfyUI 0.48.0"
+    ],
+    "supported_gpu": "SM86 candidate",
+    "tested_status": "candidate",
+    "required_sampler": "euler",
+    "steps": 4,
+    "shifts": [
+      12,
+      3
+    ],
+    "cfg": 1,
+    "mirror_revision": "a49eb28121a6c5e217499c2ee539295e43ea617d"
+  },
+  {
+    "repo": "lightx2v/Minimax-H3-Turbo-Fusion",
+    "revision": "660ce29d8082a504bc14bf6b7299e60441c05633",
+    "source_path": "pruned/minimax_h3_ref2v_turbo_fusion_8step_v1.0_lite_r32_pruned_comfyui.safetensors",
+    "path": "loras/minimax_h3_ref2v_turbo_fusion_8step_v1.0_lite_r32_pruned_comfyui.safetensors",
+    "sha256": "425d1c1c105effdb04c360a235710d36e6cf0680b51d40c132d48f8ad422ef72",
+    "bytes": 818925468,
+    "phase": "fusion8lite",
+    "license": "MiniMax H3 Community License",
+    "base_family": "MiniMax H3",
+    "task": "ref2va",
+    "quantization": "BF16",
+    "adapter_format": "pruned ComfyUI",
+    "compatible_engines": [
+      "ComfyUI 0.48.0"
+    ],
+    "supported_gpu": "SM86 candidate",
+    "tested_status": "candidate",
+    "required_sampler": "euler",
+    "steps": 8,
+    "shifts": [
+      12,
+      3
+    ],
+    "cfg": 1,
+    "mirror_revision": "a49eb28121a6c5e217499c2ee539295e43ea617d"
+  },
+  {
+    "repo": "lightx2v/Minimax-H3-Turbo-Fusion",
+    "revision": "660ce29d8082a504bc14bf6b7299e60441c05633",
+    "source_path": "pruned/minimax_h3_ref2v_turbo_fusion_8step_v1.0_pruned_comfyui.safetensors",
+    "path": "loras/minimax_h3_ref2v_turbo_fusion_8step_v1.0_pruned_comfyui.safetensors",
+    "sha256": "8208de8caabf9f26d3b29f5897afc747a8c817ddf2c1ac43dab865d3c8ca5fb7",
+    "bytes": 5220193444,
+    "phase": "fusion8",
+    "license": "MiniMax H3 Community License",
+    "base_family": "MiniMax H3",
+    "task": "ref2va",
+    "quantization": "BF16",
+    "adapter_format": "pruned ComfyUI",
+    "compatible_engines": [
+      "ComfyUI 0.48.0"
+    ],
+    "supported_gpu": "SM86 candidate",
+    "tested_status": "candidate",
+    "required_sampler": "euler",
+    "steps": 8,
+    "shifts": [
+      12,
+      3
+    ],
+    "cfg": 1,
+    "mirror_revision": "a49eb28121a6c5e217499c2ee539295e43ea617d"
+  },
+  {
+    "repo": "WAS/Minimax-h3_Singularity_v2_pruned",
+    "revision": "2c54612f80170dcaa780229eabd2b6126c462b72",
+    "source_path": "Minimax-h3_Singularity_ref2va_v2_pruned_int8_convrot_r2.safetensors",
+    "path": "diffusion_models/Minimax-h3_Singularity_ref2va_v2_pruned_int8_convrot_r2.safetensors",
+    "sha256": "21ed960132b4e97ff02e6362d02f9fe4c673cd345f3ffee63be1ef2520c4ed47",
+    "bytes": 20967648216,
+    "phase": "singularity",
+    "license": "MiniMax H3 Community License",
+    "base_family": "MiniMax H3",
+    "task": "ref2va",
+    "quantization": "INT8 ConvRot",
+    "adapter_format": null,
+    "compatible_engines": [
+      "ComfyUI 0.48.0"
+    ],
+    "supported_gpu": "SM86 candidate",
+    "tested_status": "candidate",
+    "required_sampler": "euler",
+    "steps": null,
+    "shifts": [
+      12,
+      3
+    ],
+    "cfg": 1
+  }
+]
