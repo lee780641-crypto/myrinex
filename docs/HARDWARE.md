@@ -57,3 +57,4 @@
 - **ncnn-vulkan 避坑**：Windows 上务必显式指定 `--vram-budget`（留出 15–25% 显存余量，避开 WDDM 自动分配 100% 崩溃问题）；将 `H3_WEIGHT_TMPDIR` 指向高速 NVMe 盘。
 - **排查顺序**：驱动与可用显存 → Python/环境架构 → 8197 / 8188 / 8765 端口 → `logs/studio.log`、`logs/comfyui.log`、`logs/tela.log` → 核对文件完整哈希与缺失文件名（Z-Image 编码器/VAE 与 H3 不通用）→ 每次只改一个变量。
 - **Motion-Context 长片续写避坑**：须作为独立 `custom_nodes` 插件按需安装（不合入 `studio43`）；INT8 模型使用 `H3 Chain Upscale` 时 `token_budget` 须 **≤ 74,898**；切勿与 `pi-H3` DWD 采样器或 `ComfyUI-Spectrum-MiniMax-H3` 混用；H3 音轨为 **32 kHz**，第 2 段起台词需避开开头 `0.92s`（22 帧），开 `geiru_drop` 时末尾提前 `0.71s`（17 帧）收口；`custom_nodes` 下不可留多份目录副本。
+- **ComfyUI 推理加速与防爆显存技巧**：视频长序列可启用 `Model Sparse Attention`（如 `sol_attn_chunked` / `SLA`）配合 SageAttention / FlashAttention 提速约 2x–3x 并缓解峰值显存；Windows 上若显存触顶滑入共享内存导致掉速，可用 `--reserve-vram` 或 `Set Reserved VRAM` 节点按显卡总显存留出缓冲（如 16 GB 留 1–2 GB、24 GB 留 2–4 GB，**切勿照搬大卡的 15 GB 预留值**）；做动作迁移或视频参考时，建议先截取参考视频前 **5 秒** 验收，再逐步放宽时长与画幅。
