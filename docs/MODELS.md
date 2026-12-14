@@ -23,6 +23,15 @@
 3. 完成审阅后固定仓库和 revision、source_path、path、bytes、sha256、phase、license。为新路线实现 plan.PROFILES、backend.model_state、compute.validate、工作流构建器与测试。新引擎还需要资源互斥和错误恢复。新分组清单要同时接入读取方。
 4. 将新增体积、使用风险、可见入口和测试方案纳入最终确认，未经同意不下载。未知架构留在候选列表。首次跑通后由使用者做人工审片，再决定是否作为默认项。
 
+## 中低配置与跨平台社区路线（工作台清单外）
+
+当主机显存低于 20 GB（如 6–16 GB 的 RTX 3050 / 4060 / 3060 12G / 5060 Ti 16G）或使用 AMD / Intel / macOS 时，除内置的 `zimage` 轻量生图外，还可按 [硬件分级推荐](HARDWARE.md) 评估以下社区成熟路线（均为独立工具或扩展，未整合进当前图形工作台，须在确认清单中向用户标明）：
+
+- **低比特 GGUF 路线（`stable-diffusion.cpp` / `ComfyUI-GGUF`）**：使用 Unsloth 等社区提供的 `Q2_K` / `Q3_K_M` / `Q4_K_M` / `UD-Q4_K_XL` 动态量化权重，整套体积可压至约 25–45 GB，配合 CPU 卸载或 50 块 DiT BlockSwap，8–16 GB 显存均可跑通 H3-Image 与短时有声视频。
+- **低显存一键整合（`WanGP` / Pinokio）**：内置量化、Sol-Attention 与 Block Cache，适合 8–16 GB 显存且不想手搭节点的用户。
+- **原生无损 Vulkan 路线（`h3image-ncnn-vulkan` / `h3-ncnn-vulkan`）**：纯 C++/ncnn 单文件零 Python/CUDA，支持 N 卡 / A 卡 / Intel / Mac；依靠磁盘权重换页可将显存预算压至 4–6 GB，但**物理内存需 ≥16 GB（推荐 32 GB）**、磁盘需 94–206 GB 高速 NVMe。生图版速度实用（6 步约 27–60 秒，并支持纯 CPU）；视频版低显存极慢，务必搭配 `pi-H3` 2–4 步 LoRA 并手动设置 `--vram-budget`。
+- **Apple Silicon 统一内存路线（`MLX` / `stable-diffusion.cpp` Metal）**：面向 24–64 GB 统一内存 Mac 用户。
+
 ## 许可与来源
 
-按实际使用范围阅读上游原文，包括 [H3](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE)、[H3 Image](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/blob/main/LICENSE)、[teLa](https://github.com/sfumato-ai/tela/blob/v0.5.19/LICENSE)、[ComfyUI](https://github.com/Comfy-Org/ComfyUI/tree/v0.48.0)、[Z-Image](https://huggingface.co/Comfy-Org/Z-Image-Turbo)、[AnyFlow](https://huggingface.co/sfumato-ai/AnyFlow2-H3-safetensors)、[pi-H3](https://huggingface.co/Lakonik/pi-H3)、[RelayVSR](https://huggingface.co/Comfy-Org/RelayVSR)、[SeedVR2](https://huggingface.co/Comfy-Org/SeedVR2)、[Fusion](https://huggingface.co/lightx2v/Minimax-H3-Turbo-Fusion)、[Singularity](https://huggingface.co/WAS/Minimax-h3_Singularity_v2_pruned)、[W4A8](https://huggingface.co/sfumato-ai/MiniMax-H3-INT4)。请单独核对所在地、模型输出用途、商业和托管条件。这里不附权重或授予第三方许可。
+按实际使用范围阅读上游原文，包括 [H3](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE)、[H3 Image](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/blob/main/LICENSE)、[teLa](https://github.com/sfumato-ai/tela/blob/v0.5.19/LICENSE)、[ComfyUI](https://github.com/Comfy-Org/ComfyUI/tree/v0.48.0)、[Z-Image](https://huggingface.co/Comfy-Org/Z-Image-Turbo)、[AnyFlow](https://huggingface.co/sfumato-ai/AnyFlow2-H3-safetensors)、[pi-H3](https://huggingface.co/Lakonik/pi-H3)、[RelayVSR](https://huggingface.co/Comfy-Org/RelayVSR)、[SeedVR2](https://huggingface.co/Comfy-Org/SeedVR2)、[Fusion](https://huggingface.co/lightx2v/Minimax-H3-Turbo-Fusion)、[Singularity](https://huggingface.co/WAS/Minimax-h3_Singularity_v2_pruned)、[W4A8](https://huggingface.co/sfumato-ai/MiniMax-H3-INT4)；社区低显存与跨平台引擎参考 [h3-ncnn-vulkan](https://github.com/nihui/h3-ncnn-vulkan)、[h3image-ncnn-vulkan](https://github.com/nihui/h3image-ncnn-vulkan)、[stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp)、[ComfyUI-GGUF](https://github.com/city96/ComfyUI-GGUF)、[Unsloth H3 GGUF](https://huggingface.co/unsloth/MiniMax-H3-GGUF) 与 [WanGP](https://github.com/deepbeepmeep/Wan2GP)。请单独核对所在地、模型输出用途、商业和托管条件。这里不附权重或授予第三方许可。
