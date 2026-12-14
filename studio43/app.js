@@ -3733,7 +3733,7 @@ function status() {
   $("connection").className = online && data.comfy ? "ok" : "warn";
   $("openModels").textContent = waiting ? groupName + " " + percent + " · " + aggregateSpeed(data.models) + "  ›" : "查看模型  ›";
   $("pending").textContent = data.jobs.filter(isActive).length;
-  $("headline").textContent = !online ? "等待本地服务" : waiting ? "正在准备 MiniMax H3" : "等待选取作品";
+  $("headline").textContent = !online ? "等待本地服务" : waiting ? "正在准备 Myrinex" : "等待选取作品";
   $("stageStatus").textContent = !online ? "等待连接本地工作台" : waiting ?
     groupName + "  " + text :
     "输入描述开始生成，或导入本地 MP4";
