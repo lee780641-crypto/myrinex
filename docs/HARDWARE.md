@@ -32,6 +32,9 @@
 | **`nihui/h3image-ncnn-vulkan` & `h3-ncnn-vulkan`** | Win / Linux / macOS（**任意 Vulkan**：N 卡 / A 卡 / Intel / Apple） | 4–6 GB 显存 + **≥16 GB 物理内存（推荐 32 GB）** + 高速 NVMe；生图版支持 `-g -1` 纯 CPU | **极吃硬盘**：生图 ~94 GB；视频 ~128–206 GB + 换页缓存 | 非 N 卡（AMD/Intel/核显）、追求零 Python 且无量化画质损失的用户；**生图版速度极实用**，视频版低显存极慢（须配 `pi-H3` 2–4 步 LoRA + 手动 `--vram-budget`） |
 | **Apple Silicon `MLX`** | macOS M 系列芯片（统一内存） | 24–64 GB 统一内存 | **20–50 GB** | 高统一内存 Mac 用户，原生利用苹果 GPU 与统一内存跑 INT4/INT8 量化版 |
 
+**长视频降显存与防爆内存策略（适用于 L3–L6，12 GB–32 GB+ ComfyUI 用户）**：
+- 若想产出 20 秒～数分钟有声长视频，无需单次硬扛 243–362 帧导致爆显存，可独立安装社区插件 `NikoDemon80/ComfyUI-H3-Motion-Context`（GPL-3.0，零额外 pip 依赖，兼容 ComfyUI `v0.48.0`），采用 **「每次稳跑 ~5 秒短片 → `masked` 潜空间无缝接续」**（0 额外显存/Token 开销），并可用 `H3 Disk Decode` 逐帧解码直写磁盘防止长片吃爆内存；12–16 GB 显卡配合 `v0.9.3` 动态显存分块超分（`H3 Chain Upscale`）已实测可行。
+
 ---
 
 ## 三、常见硬件瓶颈与低成本优化（仅在命中对应瓶颈时展示）
@@ -53,3 +56,4 @@
 - **空间控制**：`plan.py` 按 12000 / 20000 / 24000 MiB 显存、内存与「下载量 + 30 GB 预留」初筛内置工作台方案；首次部署按需组合，无需一次下载全部实验包。
 - **ncnn-vulkan 避坑**：Windows 上务必显式指定 `--vram-budget`（留出 15–25% 显存余量，避开 WDDM 自动分配 100% 崩溃问题）；将 `H3_WEIGHT_TMPDIR` 指向高速 NVMe 盘。
 - **排查顺序**：驱动与可用显存 → Python/环境架构 → 8197 / 8188 / 8765 端口 → `logs/studio.log`、`logs/comfyui.log`、`logs/tela.log` → 核对文件完整哈希与缺失文件名（Z-Image 编码器/VAE 与 H3 不通用）→ 每次只改一个变量。
+- **Motion-Context 长片续写避坑**：须作为独立 `custom_nodes` 插件按需安装（不合入 `studio43`）；INT8 模型使用 `H3 Chain Upscale` 时 `token_budget` 须 **≤ 74,898**；切勿与 `pi-H3` DWD 采样器或 `ComfyUI-Spectrum-MiniMax-H3` 混用；H3 音轨为 **32 kHz**，第 2 段起台词需避开开头 `0.92s`（22 帧），开 `geiru_drop` 时末尾提前 `0.71s`（17 帧）收口；`custom_nodes` 下不可留多份目录副本。
